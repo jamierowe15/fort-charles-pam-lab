@@ -5,8 +5,8 @@
 **A self-running Privileged Access Management lab in PowerShell, modelled on the CyberArk Privileged Access Security (PAS) suite (now Palo Alto Networks Idira)**
 
 [![PowerShell](https://img.shields.io/badge/PowerShell-5.1%20%7C%207-5391FE?logo=powershell&logoColor=white)](#-quick-start)
-[![Checks](https://img.shields.io/badge/automated%20checks-56%20passing-2EA043)](docs/CHECKLIST.md)
-[![Platforms](https://img.shields.io/badge/platforms-AD%20%7C%20Windows%20%7C%20Unix%20%7C%20zOS%20%7C%20SQL%20%7C%20Oracle-1F3864)](#-platforms-covered)
+[![Checks](docs/badges/checks.svg)](docs/CHECKLIST.md)
+[![Platforms](docs/badges/platforms.svg)](#-platforms-covered)
 [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 ### [▶ View the live lab report](https://jamierowe15.github.io/fort-charles-pam-lab/) · [Requirements checklist](docs/CHECKLIST.md) · [Sample PSM recording](docs/sample-psm-recording.log) · [Incident report](docs/incident-INC0050001.md)
