@@ -27,7 +27,7 @@ One script builds a simulated enterprise vault and runs **two working days of PA
 - [What the lab does](#-what-the-lab-does)
 - [Platforms covered](#-platforms-covered)
 - [Mapping to the real product](#-mapping-to-the-real-product)
-- [Job requirements coverage](#-job-requirements-coverage)
+<!-- - [Job requirements coverage](#-job-requirements-coverage) -->
 - [Output](#-output)
 - [Scope and honesty](#-scope-and-honesty)
 
@@ -105,10 +105,12 @@ flowchart LR
 | `Get-CcpPassword` | Central Credential Provider with AppID authentication |
 | Threat analytics rules | PTA risk events |
 
+<!-- HIDDEN FOR NOW
 ## ✅ Job requirements coverage
 
 Built against TD's *Information Security Analyst II – Privileged Access Management* posting (R_1521713). All 21 requirement lines are covered by at least one automated check. See the [full checklist](docs/CHECKLIST.md).
 
+-->
 ## 📂 Output
 
 | Path | Contents |
