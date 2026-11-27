@@ -1,87 +1,103 @@
-# Fort Charles PAM Lab
+<div align="center">
 
-A self-running **Privileged Access Management** lab written in PowerShell and modelled on the **CyberArk Privileged Access Security (PAS)** suite, now Palo Alto Networks Idira.
+# 🏰 Fort Charles PAM Lab
 
-It's named after Fort Charles in Port Royal, Jamaica, the fort that guarded the harbour. This vault guards the keys to the kingdom.
+**A self-running Privileged Access Management lab in PowerShell, modelled on the CyberArk Privileged Access Security (PAS) suite (now Palo Alto Networks Idira)**
 
-One script builds a simulated enterprise vault and runs two working days of PAM operations from start to finish: onboarding, rotation, access requests, recorded sessions, application credentials, an overnight on-call incident, identity lifecycle, access certification, threat analytics and controls testing. It finishes with a pass/fail checklist mapped to every requirement in a real PAM analyst job posting.
+[![PowerShell](https://img.shields.io/badge/PowerShell-5.1%20%7C%207-5391FE?logo=powershell&logoColor=white)](#-quick-start)
+[![Checks](https://img.shields.io/badge/automated%20checks-56%2F56%20passing-2EA043)](docs/CHECKLIST.md)
+[![Platforms](https://img.shields.io/badge/platforms-AD%20%7C%20Windows%20%7C%20Unix%20%7C%20z%2FOS%20%7C%20SQL%20%7C%20Oracle-1F3864)](#-platforms-covered)
+[![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-> Everything is simulated. The script changes nothing on your computer. The only real system call is a **read-only** listing of local Windows accounts (the discovery demo), and no real passwords are ever read.
+### [▶ View the live lab report](https://jamierowe15.github.io/fort-charles-pam-lab/) · [Requirements checklist](docs/CHECKLIST.md) · [Sample PSM recording](docs/sample-psm-recording.log) · [Incident report](docs/incident-INC0050001.md)
+
+</div>
 
 ---
 
-## Run it
+Named after **Fort Charles** in Port Royal, Jamaica, the fort that guarded the harbour. This vault guards the keys to the kingdom.
+
+One script builds a simulated enterprise vault and runs **two working days of PAM operations** from start to finish: onboarding, password rotation, access requests, recorded sessions, application credentials, an overnight on-call incident, the identity lifecycle, access certification, threat analytics and controls testing. It then proves every step with **56 automated checks**, mapped line by line to a real PAM analyst job posting.
+
+> **Safe to run.** Everything is simulated. The script changes nothing on your computer. The only real system call is a **read-only** listing of local Windows accounts (the discovery demo), and no real passwords are ever read.
+
+## 📑 Contents
+- [Quick start](#-quick-start)
+- [How it works](#-how-it-works)
+- [What the lab does](#-what-the-lab-does)
+- [Platforms covered](#-platforms-covered)
+- [Mapping to the real product](#-mapping-to-the-real-product)
+- [Job requirements coverage](#-job-requirements-coverage)
+- [Output](#-output)
+- [Scope and honesty](#-scope-and-honesty)
+
+## 🚀 Quick start
 
 ```powershell
-# 1. Download FortCharlesPAMLab.ps1, then in PowerShell from that folder:
-Unblock-File .\FortCharlesPAMLab.ps1
+git clone https://github.com/jamierowe15/fort-charles-pam-lab.git
+cd fort-charles-pam-lab
 powershell -ExecutionPolicy Bypass -File .\FortCharlesPAMLab.ps1
 ```
 
-* Built for **Windows PowerShell 5.1** (included with Windows 10/11). It also runs on PowerShell 7 on Windows.
-* No admin rights, modules or internet needed. A run takes about 10-20 seconds.
-* All output goes to `.\FortCharles-Output\`, which is recreated on every run:
+- **Requirements:** Windows 10/11 with Windows PowerShell 5.1 (built in) or PowerShell 7. No admin rights, modules or internet needed.
+- **Runtime:** about 3–5 seconds.
+- **Result:** `RESULT: ALL 56 CHECKS PASSED`, after which the HTML dashboard opens from `.\FortCharles-Output\`.
 
-| Output | What it is |
-|---|---|
-| `FortCharles-Report.html` | Dashboard: requirement coverage, controls, accounts, alerts, sessions, tickets |
-| `CHECKLIST.md` | Every posting requirement, every check, pass/fail with evidence |
-| `Vault\` | Encrypted safes (`*.cred.json`), DPAPI-protected master key, hash-chained `audit.jsonl` |
-| `PSM-Recordings\` | Session recordings with each command and the policy verdict |
-| `Reports\` | Vault data export, safe members, CPM activity, tickets, certification, alerts, controls, incident report, executive summary |
+## 🧭 How it works
 
-The exit code is `0` when every check passes and `1` otherwise.
+```mermaid
+flowchart LR
+    A[CSV feed and<br/>account discovery] --> B[(EPV vault<br/>AES-256 safes)]
+    B --> C[CPM<br/>verify / change / reconcile]
+    B --> D[PVWA<br/>tickets and dual control]
+    D --> E[PSM<br/>recorded sessions]
+    B --> F[AIM / CCP<br/>app credentials]
+    G[HR feed<br/>joiner / mover / leaver] --> B
+    B --> H[Hash-chained<br/>audit trail]
+    H --> I[PTA rules and<br/>IAM controls]
+    I --> J[HTML report and<br/>requirements checklist]
+```
 
----
+## 🛠 What the lab does
 
-## What the lab does
-
-| # | Section | CyberArk component it models | What happens |
+| # | Section | Models | What happens |
 |---|---|---|---|
-| 1 | Vault foundation | **EPV** | AES-256 + HMAC object encryption, a master key protected with Windows DPAPI, 6 safes, role-based (RBAC) safe membership with real PAS permission names, and tamper detection on vault objects |
-| 2 | Bulk onboarding | **Password Upload Utility** | 14-row CSV feed: 11 accounts onboarded across 8 platform types, 3 bad rows rejected with reasons, a weak password flagged for immediate change, and the plaintext feed securely wiped |
-| 3 | Discovery | **Accounts Discovery** | A real read-only scan of local accounts on your PC, plus a simulated network scan that finds 2 unmanaged privileged accounts |
-| 4 | CPM cycle | **CPM** | Verify, change and reconcile. Rotates expired AD, RACF and SSH-key credentials, and catches and reconciles an out-of-band `sa` password change |
-| 5 | Access workflows | **PVWA** | ServiceNow ticket validation, dual control, blocked self-approval, exclusive check-out, one-time passwords, time-boxed access, mandatory business reason, and least privilege (admins and auditors can't view passwords) |
-| 6 | Sessions | **PSM** (RDP/SSH/TN3270/SSMS connectors) | Credentials injected but never shown to the user, sessions recorded, risky commands flagged (`/etc/shadow`, `ALTUSER ... SPECIAL`, `xp_cmdshell`), and `rm -rf /` blocked with the session terminated |
-| 7 | App credentials | **AIM / Credential Provider** | Application authenticated by machine, OS user and executable hash. Finds a hardcoded password in a config, removes it, rotates it, and shows the app picks up the new password with no code change |
-| 8-9 | On-call | CPM failure handling | Host offline during a change window, CPM fails 3 times and disables the account, a P1 is raised at 02:13, the runbook is followed, it's resolved at 02:55 inside SLA, overtime is logged and a written incident report is produced |
+| 1 | Vault foundation | **EPV** | AES-256 + HMAC encrypted objects, a DPAPI-protected master key, 6 safes, role-based safe membership using real PAS permission names, and tamper detection |
+| 2 | Bulk onboarding | **Password Upload Utility** | 14-row feed: 11 accounts onboarded across 8 platform types, 3 bad rows rejected with reasons, a weak password flagged, and the plaintext file securely wiped |
+| 3 | Discovery | **Accounts Discovery** | A real read-only scan of local accounts, plus a network scan that finds 2 unmanaged privileged accounts |
+| 4 | CPM cycle | **CPM** | Verify, change and reconcile; expired AD, RACF and SSH-key credentials rotated; an out-of-band `sa` change caught and reconciled |
+| 5 | Access workflows | **PVWA** | ServiceNow ticket validation, dual control, blocked self-approval, exclusive check-out, one-time passwords, time-boxed access, least privilege |
+| 6 | Sessions | **PSM** | Credential injected but never shown, sessions recorded, risky commands flagged, and `rm -rf /` blocked with the session terminated |
+| 7 | App credentials | **AIM / CCP** | App authenticated by machine, OS user and executable hash; a hardcoded password found, removed and rotated with no code change |
+| 8–9 | On-call | CPM failure handling | Host offline during a change window → CPM disabled → P1 raised at 02:13 → runbook → resolved at 02:55 inside SLA, with an incident report |
 | 10 | Identity lifecycle | IGA / HR feed | Joiner, mover (no privilege creep) and leaver (full revoke plus rotation of every password they saw) |
-| 11 | Request queue | ITSM | 6 ServiceNow tickets worked strictly by priority with SLA tracking: unlock a revoked RACF ID, immediate change, onboard a discovered account, remove an orphan, grant an exception, delete a retired server's account |
-| 12 | Access certification | **SailPoint-style** campaign | Manager review that revokes dormant, out-of-model and SoD-conflicting access and keeps ticket-justified exceptions |
-| 13 | Threat analytics | **PTA** | 7 rules over the audit trail: out-of-hours retrieval, excessive retrievals, risky commands, unmanaged accounts, disabled-user activity, out-of-band changes and self-approval attempts |
-| 14 | Audit integrity | Vault audit | A SHA-256 hash-chained log that is proven to detect both an edited entry and a deleted entry |
-| 15 | Controls testing | IAM control assurance | 11 controls, including a scan of every output file for any current or historic plaintext secret |
+| 11 | Request queue | ITSM | 6 ServiceNow tickets worked strictly by priority, with every SLA met |
+| 12 | Access certification | **SailPoint-style** | Revokes dormant, out-of-model and SoD-conflicting access; keeps ticket-justified exceptions |
+| 13 | Threat analytics | **PTA** | 7 detection rules over the audit trail |
+| 14 | Audit integrity | Vault audit | A SHA-256 hash-chained log, proven to detect edited and deleted entries |
+| 15 | Controls testing | IAM assurance | 11 controls, including a scan of every output file for plaintext secrets |
 | 16 | Reporting | **ExportVaultData** style | CSV exports, an executive summary and an HTML dashboard |
 
-**Platforms:** Active Directory, Windows local admin, Unix/Linux (password and SSH key), z/OS RACF (8-char rules, letter first, `@#$` allowed), Microsoft SQL Server, Oracle, and application service accounts. Each platform has its own password policy, maximum age, exclusive/one-time settings, PSM connector and command rules.
+## 🖥 Platforms covered
 
----
+| Platform | Example account | Policy highlights | PSM connector |
+|---|---|---|---|
+| Active Directory | `adm_tier0` | 20 chars, 30-day rotation, exclusive, one-time | PSM-RDP |
+| Windows local | `Administrator` | 16 chars, 60-day rotation | PSM-RDP |
+| Unix (password) | `root` | 20 chars, 30 days, exclusive, command policy | PSM-SSH |
+| Unix (SSH key) | `svc_ansible` | RSA-2048, 90-day rotation | PSM-SSH |
+| Mainframe z/OS | `SYSPROG1` | RACF rules: 8 chars, letter first, `@#$` allowed | PSM-TN3270 |
+| SQL Server | `sa` | 24 chars, `xp_cmdshell` flagged | PSM-SSMS |
+| Oracle | `SYSTEM` | 24 chars, letter first, `_#$` only | PSM-SQLPlus |
+| Application | `svc_paybatch_db` | 32 chars, retrieved by AppID only | none (CCP) |
 
-## Job requirements it maps to
-
-Built against TD's *Information Security Analyst II - Privileged Access Management* posting (R_1521713). `CHECKLIST.md` shows which checks prove each requirement:
-
-* Credential management: add, remove, change and manage across systems
-* EPV, CPM, PVWA, PSM, AIM and CyberArk utilities
-* PowerShell scripting
-* AD, Mainframe, Unix, Windows and Database platforms
-* SailPoint-style access governance
-* IAM lifecycle, standards and request systems
-* Prioritised request handling, on-call, compliance and risk, and controls
-* Written communication and problem solving
-
-**What this lab does *not* claim:** production experience with the real CyberArk/Idira product, CyberArk certifications, or hands-on SailPoint. It models their concepts so they can be explained and demonstrated.
-
----
-
-## Mapping to the real product
+## 🔁 Mapping to the real product
 
 | In this lab | In CyberArk PAS / Idira |
 |---|---|
 | `Add-VaultAccount`, CSV feed | PVWA *Add Account*, Password Upload Utility, `Add-PASAccount` (psPAS) |
-| `Invoke-CpmVerify / Change / Reconcile` | CPM verify/change/reconcile, `Invoke-PASCPMOperation` |
-| Platforms hashtable | Platform management (password policy, PSM connector, exclusive/one-time settings) |
+| `Invoke-CpmVerify / Change / Reconcile` | CPM operations, `Invoke-PASCPMOperation` |
+| Platform definitions | Platform management (policy, connector, exclusive/one-time) |
 | `Add-SafeMember` + permission templates | Safe members and authorizations, `Add-PASSafeMember` |
 | `New-AccessRequest` / `Approve-AccessRequest` | Dual control and ticketing integration |
 | `Get-VaultCredential` / `Invoke-CheckIn` | Show/Copy password, exclusive accounts, check-in |
@@ -89,6 +105,32 @@ Built against TD's *Information Security Analyst II - Privileged Access Manageme
 | `Get-CcpPassword` | Central Credential Provider with AppID authentication |
 | Threat analytics rules | PTA risk events |
 
+## ✅ Job requirements coverage
+
+Built against TD's *Information Security Analyst II – Privileged Access Management* posting (R_1521713). All 21 requirement lines are covered by at least one automated check. See the [full checklist](docs/CHECKLIST.md).
+
+## 📂 Output
+
+| Path | Contents |
+|---|---|
+| `FortCharles-Output/FortCharles-Report.html` | Dashboard ([live copy](https://jamierowe15.github.io/fort-charles-pam-lab/)) |
+| `FortCharles-Output/CHECKLIST.md` | Every requirement and check, with evidence |
+| `FortCharles-Output/Vault/` | Encrypted safes, protected master key, hash-chained `audit.jsonl` |
+| `FortCharles-Output/PSM-Recordings/` | Session recordings with policy verdicts |
+| `FortCharles-Output/Reports/` | Vault export, CPM activity, tickets, certification, alerts, controls, incident report, executive summary |
+
+`FortCharles-Output/` is git-ignored because it contains the vault master key.
+
+## ⚖ Scope and honesty
+
+This lab **models** CyberArk PAS concepts so they can be demonstrated and explained. It does not claim production experience with the CyberArk/Idira product, CyberArk certifications, or the SailPoint product. All systems, users and credentials are fictional.
+
 ---
 
-*Author: Jamie Rowe. Modelled on CyberArk PAS concepts; not affiliated with CyberArk or Palo Alto Networks. All systems, users and credentials are fictional.*
+<div align="center">
+
+**Jamie Rowe** · [github.com/jamierowe15](https://github.com/jamierowe15) · Toronto, ON
+
+*Not affiliated with CyberArk or Palo Alto Networks.*
+
+</div>

@@ -1,0 +1,206 @@
+﻿<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Fort Charles PAM Lab Report</title><style>
+body{font-family:Segoe UI,Arial,sans-serif;margin:0;background:#f4f6f8;color:#1b2430}
+header{background:#0b2545;color:#fff;padding:24px 32px}
+header h1{margin:0;font-size:26px} header p{margin:6px 0 0;color:#b8c7dc}
+main{padding:24px 32px;max-width:1300px}
+.kpis{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.kpi{background:#fff;border-radius:8px;padding:16px 20px;min-width:170px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.kpi b{display:block;font-size:28px;color:#0b2545} .kpi span{font-size:13px;color:#5b6b7f}
+h2{color:#0b2545;border-bottom:2px solid #13a89e;padding-bottom:4px;margin-top:32px}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:13px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+th{background:#13315c;color:#fff;text-align:left;padding:8px} td{padding:7px 8px;border-top:1px solid #e3e8ee;vertical-align:top}
+tr:nth-child(even) td{background:#f9fbfc}
+footer{padding:24px 32px;color:#7a8899;font-size:12px}
+</style></head><body>
+<header><h1>Fort Charles PAM Lab</h1><p>Privileged Access Management lab modelled on CyberArk PAS &middot; Jamie Rowe &middot; run 2026-11-26 19:50 on PowerShell 5.1.26100.9818</p></header><main>
+<div class="kpis"><div class="kpi"><b>56 / 56</b><span>Checks passed</span></div><div class="kpi"><b>11</b><span>Accounts vaulted</span></div><div class="kpi"><b>11 / 11</b><span>Controls passing</span></div><div class="kpi"><b>4</b><span>PSM sessions recorded</span></div><div class="kpi"><b>12</b><span>Threat alerts</span></div><div class="kpi"><b>7</b><span>Tickets resolved</span></div></div>
+<h2>Posting requirements coverage</h2><table>
+<colgroup><col/><col/><col/><col/></colgroup>
+<tr><th>Id</th><th>Requirement</th><th>Checks</th><th>Status</th></tr>
+<tr><td>RESP-1</td><td>Add, remove, change and manage credentials in CyberArk across a variety of systems</td><td>2</td><td style="color:#0a7a3e;font-weight:600">COVERED</td></tr>
+<tr><td>RESP-2</td><td>Enterprise-wide vaulting and management of credentials (CyberArk PAS suite)</td><td>1</td><td style="color:#0a7a3e;font-weight:600">COVERED</td></tr>
+<tr><td>RESP-3</td><td>Manage requests from users, managers and teams in priority and in a timely manner</td><td>2</td><td style="color:#0a7a3e;font-weight:600">COVERED</td></tr>
+<tr><td>RESP-4</td><td>Analytical research, analysis, compliance and risk management (IAM SME)</td><td>2</td><td style="color:#0a7a3e;font-weight:600">COVERED</td></tr>
+<tr><td>RESP-5</td><td>Ensure the bank&#39;s IAM policies and guidelines are adhered to and implemented</td><td>5</td><td style="color:#0a7a3e;font-weight:600">COVERED</td></tr>
+<tr><td>RESP-6</td><td>Off-peak work and rotational on-call support</td><td>1</td><td style="color:#0a7a3e;font-weight:600">COVERED</td></tr>
+<tr><td>RESP-7</td><td>Ensure the ongoing quality and adherence of all IAM controls</td><td>2</td><td style="color:#0a7a3e;font-weight:600">COVERED</td></tr>
+<tr><td>REQ-1</td><td>CyberArk: Credential Management</td><td>2</td><td style="color:#0a7a3e;font-weight:600">COVERED</td></tr>
+<tr><td>REQ-2</td><td>CyberArk: Enterprise Password Vault (EPV)</td><td>5</td><td style="color:#0a7a3e;font-weight:600">COVERED</td></tr>
+<tr><td>REQ-3</td><td>CyberArk: Central Password Manager (CPM)</td><td>2</td><td style="color:#0a7a3e;font-weight:600">COVERED</td></tr>
+<tr><td>REQ-4</td><td>CyberArk: Password Vault Web Access (PVWA) workflows</td><td>3</td><td style="color:#0a7a3e;font-weight:600">COVERED</td></tr>
+<tr><td>REQ-5</td><td>CyberArk: Privileged Session Manager (PSM)</td><td>4</td><td style="color:#0a7a3e;font-weight:600">COVERED</td></tr>
+<tr><td>REQ-6</td><td>CyberArk: Application Identity Manager (AIM / Credential Provider)</td><td>3</td><td style="color:#0a7a3e;font-weight:600">COVERED</td></tr>
+<tr><td>REQ-7</td><td>CyberArk utilities (bulk upload, discovery, vault data export)</td><td>4</td><td style="color:#0a7a3e;font-weight:600">COVERED</td></tr>
+<tr><td>REQ-8</td><td>PowerShell scripting experience</td><td>2</td><td style="color:#0a7a3e;font-weight:600">COVERED</td></tr>
+<tr><td>REQ-9</td><td>Platforms: Active Directory, Mainframe, Unix, Windows, Database</td><td>4</td><td style="color:#0a7a3e;font-weight:600">COVERED</td></tr>
+<tr><td>REQ-10</td><td>Working knowledge of SailPoint-style access governance (certification, SoD)</td><td>2</td><td style="color:#0a7a3e;font-weight:600">COVERED</td></tr>
+<tr><td>REQ-11</td><td>IAM technologies and standards; IT access management lifecycle</td><td>4</td><td style="color:#0a7a3e;font-weight:600">COVERED</td></tr>
+<tr><td>REQ-12</td><td>Security and technology standards incl. request systems</td><td>2</td><td style="color:#0a7a3e;font-weight:600">COVERED</td></tr>
+<tr><td>REQ-13</td><td>Written communication (reports, incident write-up)</td><td>2</td><td style="color:#0a7a3e;font-weight:600">COVERED</td></tr>
+<tr><td>REQ-14</td><td>Research, analyze and problem-solve issues</td><td>2</td><td style="color:#0a7a3e;font-weight:600">COVERED</td></tr>
+</table>
+<h2>IAM controls</h2><table>
+<colgroup><col/><col/><col/><col/></colgroup>
+<tr><th>Control</th><th>Description</th><th>Result</th><th>Evidence</th></tr>
+<tr><td>C01</td><td>Every privileged account on the estate is vaulted</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>0 unvaulted</td></tr>
+<tr><td>C02</td><td>All credentials rotated within platform maximum age</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>0 overdue of 11</td></tr>
+<tr><td>C03</td><td>No account in a failed or disabled CPM state</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>0 in error</td></tr>
+<tr><td>C04</td><td>Vault credential matches the target system for every account</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>0 mismatches</td></tr>
+<tr><td>C05</td><td>PROD safes enforce dual control or ticketing; app safes have no human retrievers</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>0 weak safes, 0 human retrievers</td></tr>
+<tr><td>C06</td><td>Every safe has an owner and manager; no user can both approve and use</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>0 SoD conflicts, 0 unowned</td></tr>
+<tr><td>C07</td><td>Disabled, leaver and dormant identities hold no access</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>2 inactive users checked</td></tr>
+<tr><td>C08</td><td>Every vaulted password meets its platform policy</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>0 non-compliant</td></tr>
+<tr><td>C09</td><td>No hardcoded credentials in application configs</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>Config scan</td></tr>
+<tr><td>C10</td><td>Audit trail hash chain intact</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>Chain verified</td></tr>
+<tr><td>C11</td><td>No plaintext secret (current or historic) on disk anywhere in the lab output</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>34 files scanned for 30 secrets</td></tr>
+</table>
+<h2>Vaulted accounts</h2><table>
+<colgroup><col/><col/><col/><col/><col/><col/><col/><col/><col/></colgroup>
+<tr><th>Safe</th><th>UserName</th><th>Address</th><th>System</th><th>Platform</th><th>CpmStatus</th><th>AgeDays</th><th>MaxAgeDays</th><th>Deleted</th></tr>
+<tr><td>PROD-WIN-DomainAdmins</td><td>svc_adm_prod</td><td>corp.fortcharles.local</td><td>Active Directory</td><td>WinDomain</td><td>OK</td><td>13.3</td><td>30</td><td>False</td></tr>
+<tr><td>PROD-WIN-DomainAdmins</td><td>adm_tier0</td><td>corp.fortcharles.local</td><td>Active Directory</td><td>WinDomain</td><td>OK</td><td>1.2</td><td>30</td><td>False</td></tr>
+<tr><td>NONPROD-WIN-LocalAdmins</td><td>Administrator</td><td>WINSRV01.nonprod.fortcharles.local</td><td>Windows</td><td>WinLocal</td><td>OK</td><td>0.3</td><td>60</td><td>True</td></tr>
+<tr><td>PROD-UNIX-Root</td><td>root</td><td>UNXPRD01.fortcharles.local</td><td>Unix</td><td>UnixSSH</td><td>OK</td><td>6.3</td><td>30</td><td>False</td></tr>
+<tr><td>PROD-UNIX-Root</td><td>root</td><td>UNXPRD02.fortcharles.local</td><td>Unix</td><td>UnixSSH</td><td>OK</td><td>0.6</td><td>30</td><td>False</td></tr>
+<tr><td>PROD-UNIX-Root</td><td>svc_ansible</td><td>UNXPRD01.fortcharles.local</td><td>Unix</td><td>UnixSSHKey</td><td>OK</td><td>1.3</td><td>90</td><td>False</td></tr>
+<tr><td>PROD-MF-RACF</td><td>SYSPROG1</td><td>MVSPRD1.fortcharles.local</td><td>Mainframe</td><td>MainframeRACF</td><td>OK</td><td>0.3</td><td>30</td><td>False</td></tr>
+<tr><td>PROD-MF-RACF</td><td>OPSAUTO</td><td>MVSPRD1.fortcharles.local</td><td>Mainframe</td><td>MainframeRACF</td><td>OK</td><td>1.3</td><td>30</td><td>False</td></tr>
+<tr><td>PROD-DB-DBA</td><td>sa</td><td>SQLPRD01.fortcharles.local</td><td>Database</td><td>MSSQL</td><td>OK</td><td>1.3</td><td>30</td><td>False</td></tr>
+<tr><td>PROD-DB-DBA</td><td>SYSTEM</td><td>ORAPRD01.fortcharles.local</td><td>Database</td><td>Oracle</td><td>OK</td><td>0.3</td><td>30</td><td>False</td></tr>
+<tr><td>APP-Payments-CCP</td><td>svc_paybatch_db</td><td>SQLPRD01.fortcharles.local</td><td>Database</td><td>AppService</td><td>OK</td><td>1.1</td><td>30</td><td>False</td></tr>
+<tr><td>PROD-DB-DBA</td><td>oracle_bkp</td><td>ORAPRD01.fortcharles.local</td><td>Database</td><td>Oracle</td><td>OK</td><td>0.3</td><td>30</td><td>False</td></tr>
+</table>
+<h2>Threat analytics alerts</h2><table>
+<colgroup><col/><col/><col/><col/><col/><col/><col/></colgroup>
+<tr><th>Id</th><th>Severity</th><th>Rule</th><th>Actor</th><th>Target</th><th>Time</th><th>Detail</th></tr>
+<tr><td>PTA001</td><td>Medium</td><td>R1 Retrieval outside business hours</td><td>rhenry</td><td>WinLocal-WINSRV01.nonprod.fortcharles.local-Administrator</td><td>2026-11-26 23:40</td><td>No P1 incident open for this user at the time</td></tr>
+<tr><td>PTA002</td><td style="color:#d35400;font-weight:600">High</td><td>R2 Excessive retrievals</td><td>sgrant</td><td>Oracle-ORAPRD01.fortcharles.local-SYSTEM</td><td>2026-11-26 11:31</td><td>4+ retrievals within 60 minutes</td></tr>
+<tr><td>PTA003</td><td style="color:#d35400;font-weight:600">High</td><td>R3 Risky privileged command</td><td>dbrown</td><td>UnixSSH-UNXPRD01.fortcharles.local-root</td><td>2026-11-26 11:37</td><td>PSM0002 [High] sudo cat /etc/shadow</td></tr>
+<tr><td>PTA004</td><td style="color:#d35400;font-weight:600">High</td><td>R3 Risky privileged command</td><td>dbrown</td><td>UnixSSH-UNXPRD01.fortcharles.local-root</td><td>2026-11-26 11:38</td><td>PSM0002 [High] history -c</td></tr>
+<tr><td>PTA005</td><td style="color:#c0392b;font-weight:600">Critical</td><td>R3 Risky privileged command</td><td>dbrown</td><td>UnixSSH-UNXPRD01.fortcharles.local-root</td><td>2026-11-26 11:39</td><td>PSM0002 [Critical] rm -rf /</td></tr>
+<tr><td>PTA006</td><td style="color:#d35400;font-weight:600">High</td><td>R3 Risky privileged command</td><td>kcampbell</td><td>MainframeRACF-MVSPRD1.fortcharles.local-SYSPROG1</td><td>2026-11-26 11:43</td><td>PSM0003 [High] TSO ALTUSER OPSAUTO SPECIAL</td></tr>
+<tr><td>PTA007</td><td style="color:#d35400;font-weight:600">High</td><td>R3 Risky privileged command</td><td>sgrant</td><td>MSSQL-SQLPRD01.fortcharles.local-sa</td><td>2026-11-26 11:48</td><td>PSM0004 [High] EXEC xp_cmdshell &#39;whoami&#39;</td></tr>
+<tr><td>PTA008</td><td style="color:#d35400;font-weight:600">High</td><td>R4 Unmanaged privileged account</td><td>Discovery</td><td>test_admin@WINSRV09.nonprod.fortcharles.local</td><td>2026-11-26 08:20</td><td>Privileged account outside the vault</td></tr>
+<tr><td>PTA009</td><td style="color:#d35400;font-weight:600">High</td><td>R4 Unmanaged privileged account</td><td>Discovery</td><td>oracle_bkp@ORAPRD01.fortcharles.local</td><td>2026-11-26 08:20</td><td>Privileged account outside the vault</td></tr>
+<tr><td>PTA010</td><td style="color:#c0392b;font-weight:600">Critical</td><td>R5 Activity from disabled identity</td><td>rhenry</td><td>WinLocal-WINSRV01.nonprod.fortcharles.local-Administrator</td><td>2026-11-27 08:05</td><td>Terminated user attempted access</td></tr>
+<tr><td>PTA011</td><td style="color:#d35400;font-weight:600">High</td><td>R6 Credential changed outside the vault</td><td>Unknown</td><td>MSSQL-SQLPRD01.fortcharles.local-sa</td><td>2026-11-26 08:30</td><td>Possible bypass of PAM controls</td></tr>
+<tr><td>PTA012</td><td>Medium</td><td>R7 Self-approval attempt</td><td>mlewis</td><td>REQ0004</td><td>2026-11-26 09:34</td><td>Segregation of duties</td></tr>
+</table>
+<h2>PSM sessions</h2><table>
+<colgroup><col/><col/><col/><col/><col/><col/><col/></colgroup>
+<tr><th>Id</th><th>User</th><th>AccountId</th><th>Commands</th><th>Alerts</th><th>Blocked</th><th>RiskScore</th></tr>
+<tr><td>PSM0001</td><td>dbrown</td><td>UnixSSH-UNXPRD01.fortcharles.local-root</td><td>4</td><td>0</td><td>False</td><td>0</td></tr>
+<tr><td>PSM0002</td><td>dbrown</td><td>UnixSSH-UNXPRD01.fortcharles.local-root</td><td>4</td><td>2</td><td>True</td><td>100</td></tr>
+<tr><td>PSM0003</td><td>kcampbell</td><td>MainframeRACF-MVSPRD1.fortcharles.local-SYSPROG1</td><td>4</td><td>1</td><td>False</td><td>30</td></tr>
+<tr><td>PSM0004</td><td>sgrant</td><td>MSSQL-SQLPRD01.fortcharles.local-sa</td><td>3</td><td>1</td><td>False</td><td>30</td></tr>
+</table>
+<h2>Request queue</h2><table>
+<colgroup><col/><col/><col/><col/><col/><col/><col/></colgroup>
+<tr><th>Number</th><th>Priority</th><th>State</th><th>Created</th><th>Resolved</th><th>SlaMet</th><th>Summary</th></tr>
+<tr><td>CHG0040001</td><td>P3</td><td>Open</td><td>2026-11-23 08:00</td><td></td><td></td><td>Patch domain controllers DC01/DC02</td></tr>
+<tr><td>CHG0040002</td><td>P3</td><td>Open</td><td>2026-11-23 08:00</td><td></td><td></td><td>Unix kernel patching UNXPRD01/UNXPRD02</td></tr>
+<tr><td>CHG0040003</td><td>P3</td><td>Open</td><td>2026-11-24 08:00</td><td></td><td></td><td>z/OS maintenance on MVSPRD1</td></tr>
+<tr><td>CHG0040004</td><td>P3</td><td>Open</td><td>2026-11-24 08:00</td><td></td><td></td><td>SQL Server / Oracle maintenance</td></tr>
+<tr><td>CHG0039990</td><td>P3</td><td>Closed</td><td>2026-10-22 08:00</td><td></td><td></td><td>DC firmware update (completed last month)</td></tr>
+<tr><td>INC0050001</td><td>P1</td><td>Resolved</td><td>2026-11-27 02:13</td><td>2026-11-27 02:55</td><td>True</td><td>CPM cannot rotate root@UNXPRD02 - automatic management disabled</td></tr>
+<tr><td>INC0050002</td><td>P2</td><td>Resolved</td><td>2026-11-27 08:40</td><td>2026-11-27 09:15</td><td>True</td><td>SYSPROG1 REVOKED on MVSPRD1 - sysprog locked out</td></tr>
+<tr><td>RITM0050005</td><td>P2</td><td>Resolved</td><td>2026-11-27 08:50</td><td>2026-11-27 09:30</td><td>True</td><td>Change SYSTEM@ORAPRD01 now - vendor engagement ended</td></tr>
+<tr><td>RITM0050003</td><td>P3</td><td>Resolved</td><td>2026-11-26 15:00</td><td>2026-11-27 09:45</td><td>True</td><td>Onboard discovered account oracle_bkp@ORAPRD01</td></tr>
+<tr><td>RITM0050004</td><td>P4</td><td>Resolved</td><td>2026-11-26 10:00</td><td>2026-11-27 10:00</td><td>True</td><td>WINSRV09 decommissioned - remove orphaned test_admin</td></tr>
+<tr><td>RITM0050006</td><td>P4</td><td>Resolved</td><td>2026-11-26 16:00</td><td>2026-11-27 10:30</td><td>True</td><td>Grant sgrant PROD-UNIX-Root for DB host OS patching</td></tr>
+<tr><td>RITM0050007</td><td>P4</td><td>Resolved</td><td>2026-11-26 11:00</td><td>2026-11-27 10:15</td><td>True</td><td>WINSRV01 retired - delete vaulted local Administrator</td></tr>
+</table>
+<h2>Access certification decisions</h2><table>
+<colgroup><col/><col/><col/><col/><col/><col/></colgroup>
+<tr><th>Safe</th><th>Member</th><th>Source</th><th>Reviewer</th><th>Decision</th><th>Reason</th></tr>
+<tr><td>PROD-WIN-DomainAdmins</td><td>jrowe</td><td>Role:PAMEngineer</td><td>mlewis</td><td>Approve</td><td>Matches current role</td></tr>
+<tr><td>PROD-WIN-DomainAdmins</td><td>amorgan</td><td>Role:WindowsAdmin</td><td>mlewis</td><td>Approve</td><td>Matches current role</td></tr>
+<tr><td>PROD-WIN-DomainAdmins</td><td>gthompson</td><td>Role:WindowsAdmin</td><td>mlewis</td><td>Revoke</td><td>Dormant identity - no login for 124 days</td></tr>
+<tr><td>PROD-WIN-DomainAdmins</td><td>mlewis</td><td>Role:ITManager</td><td>director</td><td>Approve</td><td>Matches current role</td></tr>
+<tr><td>PROD-WIN-DomainAdmins</td><td>tclarke</td><td>Role:Auditor</td><td>director</td><td>Approve</td><td>Matches current role</td></tr>
+<tr><td>PROD-WIN-DomainAdmins</td><td>mlewis</td><td>Manual</td><td>director</td><td>Revoke</td><td>SoD conflict - could approve and use the same credentials</td></tr>
+<tr><td>NONPROD-WIN-LocalAdmins</td><td>jrowe</td><td>Role:PAMEngineer</td><td>mlewis</td><td>Approve</td><td>Matches current role</td></tr>
+<tr><td>NONPROD-WIN-LocalAdmins</td><td>amorgan</td><td>Role:WindowsAdmin</td><td>mlewis</td><td>Approve</td><td>Matches current role</td></tr>
+<tr><td>NONPROD-WIN-LocalAdmins</td><td>gthompson</td><td>Role:WindowsAdmin</td><td>mlewis</td><td>Revoke</td><td>Dormant identity - no login for 124 days</td></tr>
+<tr><td>NONPROD-WIN-LocalAdmins</td><td>tclarke</td><td>Role:Auditor</td><td>director</td><td>Approve</td><td>Matches current role</td></tr>
+<tr><td>PROD-UNIX-Root</td><td>jrowe</td><td>Role:PAMEngineer</td><td>mlewis</td><td>Approve</td><td>Matches current role</td></tr>
+<tr><td>PROD-UNIX-Root</td><td>dbrown</td><td>Role:UnixAdmin</td><td>mlewis</td><td>Approve</td><td>Matches current role</td></tr>
+<tr><td>PROD-UNIX-Root</td><td>mlewis</td><td>Role:ITManager</td><td>director</td><td>Approve</td><td>Matches current role</td></tr>
+<tr><td>PROD-UNIX-Root</td><td>tclarke</td><td>Role:Auditor</td><td>director</td><td>Approve</td><td>Matches current role</td></tr>
+<tr><td>PROD-UNIX-Root</td><td>ojames</td><td>Role:UnixAdmin</td><td>mlewis</td><td>Approve</td><td>Matches current role</td></tr>
+<tr><td>PROD-UNIX-Root</td><td>sgrant</td><td>Manual (RITM0050006)</td><td>mlewis</td><td>Approve</td><td>Exception justified by approved ticket</td></tr>
+<tr><td>PROD-MF-RACF</td><td>jrowe</td><td>Role:PAMEngineer</td><td>mlewis</td><td>Approve</td><td>Matches current role</td></tr>
+<tr><td>PROD-MF-RACF</td><td>kcampbell</td><td>Role:MainframeSysprog</td><td>mlewis</td><td>Approve</td><td>Matches current role</td></tr>
+<tr><td>PROD-MF-RACF</td><td>mlewis</td><td>Role:ITManager</td><td>director</td><td>Approve</td><td>Matches current role</td></tr>
+<tr><td>PROD-MF-RACF</td><td>tclarke</td><td>Role:Auditor</td><td>director</td><td>Approve</td><td>Matches current role</td></tr>
+<tr><td>PROD-DB-DBA</td><td>jrowe</td><td>Role:PAMEngineer</td><td>mlewis</td><td>Approve</td><td>Matches current role</td></tr>
+<tr><td>PROD-DB-DBA</td><td>sgrant</td><td>Role:DBA</td><td>mlewis</td><td>Approve</td><td>Matches current role</td></tr>
+<tr><td>PROD-DB-DBA</td><td>mlewis</td><td>Role:ITManager</td><td>director</td><td>Approve</td><td>Matches current role</td></tr>
+<tr><td>PROD-DB-DBA</td><td>tclarke</td><td>Role:Auditor</td><td>director</td><td>Approve</td><td>Matches current role</td></tr>
+<tr><td>PROD-DB-DBA</td><td>dbrown</td><td>Manual</td><td>mlewis</td><td>Revoke</td><td>Not in role model and no approved request on file</td></tr>
+<tr><td>PROD-DB-DBA</td><td>nwilliams</td><td>Role:DBA</td><td>mlewis</td><td>Approve</td><td>Matches current role</td></tr>
+<tr><td>APP-Payments-CCP</td><td>jrowe</td><td>Role:PAMEngineer</td><td>mlewis</td><td>Approve</td><td>Matches current role</td></tr>
+<tr><td>APP-Payments-CCP</td><td>tclarke</td><td>Role:Auditor</td><td>director</td><td>Approve</td><td>Matches current role</td></tr>
+</table>
+<h2>All checks</h2><table>
+<colgroup><col/><col/><col/><col/></colgroup>
+<tr><th>Requirement</th><th>Test</th><th>Result</th><th>Evidence</th></tr>
+<tr><td>REQ-2</td><td>Vault encrypts every secret with AES-256 and decrypts it back exactly</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>Protect/Unprotect round trip</td></tr>
+<tr><td>REQ-2</td><td>Vault detects tampering with an encrypted object (HMAC integrity)</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>Flipped one byte of ciphertext</td></tr>
+<tr><td>REQ-2</td><td>Vault master key is protected at rest</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>Windows DPAPI (CurrentUser scope)</td></tr>
+<tr><td>REQ-11</td><td>Safe access is granted from the role model (RBAC), not ad hoc</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>29 memberships</td></tr>
+<tr><td>RESP-1</td><td>Bulk onboarding added 11 privileged accounts across 8 platform types</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>11 onboarded</td></tr>
+<tr><td>REQ-7</td><td>Upload utility rejected bad rows with clear reasons (missing platform, duplicate, unknown safe)</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>3 rejected</td></tr>
+<tr><td>RESP-5</td><td>Weak onboarded password was flagged for immediate CPM change</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>1 flagged</td></tr>
+<tr><td>REQ-2</td><td>Plaintext upload file was securely destroyed after import</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>accounts-feed.csv removed</td></tr>
+<tr><td>REQ-7</td><td>Discovery found every unmanaged privileged account on the estate (2 of 2)</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>2 pending</td></tr>
+<tr><td>REQ-8</td><td>PowerShell discovery against this real computer ran read-only (or skipped safely)</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>found 9 local accounts, 2 in Administrators</td></tr>
+<tr><td>REQ-3</td><td>CPM changed every password past its platform max age (AD, RACF, SSH key)</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>adm_tier0 age 45 -&gt; 0 days</td></tr>
+<tr><td>REQ-3</td><td>CPM detected the out-of-band sa change and reconciled it</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>Verify mismatch -&gt; reconcile -&gt; verify OK</td></tr>
+<tr><td>RESP-5</td><td>Every vaulted secret now meets its platform password policy</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>Policy test on all accounts</td></tr>
+<tr><td>REQ-9</td><td>Mainframe RACF passwords follow z/OS rules (8 chars, A-Z 0-9 @#$, letter first)</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>OPSAUTO rotated</td></tr>
+<tr><td>REQ-9</td><td>Unix SSH key rotated to a new RSA-2048 key and pushed to the host</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>SHA256:f75a3fc00efe8cc777152f5169ec7750</td></tr>
+<tr><td>RESP-5</td><td>Least privilege: auditors and PAM admins can manage/see safes but cannot view passwords</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>Both denied RetrieveAccounts</td></tr>
+<tr><td>REQ-12</td><td>Requests are validated against ITSM: bad format and closed tickets rejected, open change accepted</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>ServiceNow number + state check</td></tr>
+<tr><td>REQ-4</td><td>Dual control: no access before approval, self-approval blocked, manager approval works</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>Pending -&gt; SoD block -&gt; Approved</td></tr>
+<tr><td>REQ-4</td><td>Exclusive check-out blocks a second user while the account is in use</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>Account is exclusively checked out by amorgan</td></tr>
+<tr><td>REQ-1</td><td>One-time password: credential rotated on check-in so the used password is dead</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>Old password rejected by target</td></tr>
+<tr><td>RESP-5</td><td>Approved access is time-boxed and expires automatically</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>Request approval window has expired</td></tr>
+<tr><td>REQ-4</td><td>Non-prod safe: no dual control, but a business reason is still mandatory</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>Reason enforced</td></tr>
+<tr><td>REQ-5</td><td>PSM isolates the credential: no password appears in any session or recording</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>4 recordings scanned</td></tr>
+<tr><td>REQ-5</td><td>PSM blocks destructive commands and terminates the session</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>rm -rf / blocked</td></tr>
+<tr><td>REQ-5</td><td>PSM raises alerts for risky commands on Unix, Mainframe and SQL Server</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>cat /etc/shadow, ALTUSER SPECIAL, xp_cmdshell</td></tr>
+<tr><td>REQ-5</td><td>PSM refuses connections without safe permission</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>No UseAccounts permission on safe PROD-UNIX-Root</td></tr>
+<tr><td>REQ-9</td><td>RACF ID rotated after its PSM session ended (one-time policy)</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>SYSPROG1 changed</td></tr>
+<tr><td>REQ-6</td><td>Credential Provider releases the password only to the right machine, OS user and binary</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>1 granted, 3 denied</td></tr>
+<tr><td>RESP-5</td><td>Application credentials are not available to humans</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>No RetrieveAccounts permission on safe APP-Payments-CCP</td></tr>
+<tr><td>REQ-6</td><td>Hardcoded credential found, removed from config and the exposed password rotated</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>1 -&gt; 0 findings</td></tr>
+<tr><td>REQ-6</td><td>Rotation is transparent to the application (it always gets the current password)</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>Re-fetch after CPM change</td></tr>
+<tr><td>RESP-6</td><td>Overnight on-call: P1 CPM incident resolved inside the 1-hour SLA and overtime logged</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>02:13 -&gt; 02:55</td></tr>
+<tr><td>REQ-14</td><td>Root cause found (change window), fix applied and a prevention step recommended</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>See incident report</td></tr>
+<tr><td>REQ-13</td><td>Written incident report produced for the P1</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>Reports\incident-INC0050001.md</td></tr>
+<tr><td>REQ-11</td><td>Joiner received exactly the access their role defines</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>nwilliams -&gt; PROD-DB-DBA</td></tr>
+<tr><td>REQ-11</td><td>Mover lost old-role access and gained new-role access (no privilege creep)</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>ojames WIN -&gt; UNIX</td></tr>
+<tr><td>REQ-11</td><td>Leaver fully revoked, blocked from login, and every password they saw was rotated</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>1 rotated</td></tr>
+<tr><td>RESP-3</td><td>Requests worked strictly in priority order (P2 before P3 before P4)</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>P2,P2,P3,P4,P4,P4</td></tr>
+<tr><td>RESP-3</td><td>Every request resolved within its SLA</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>6 tickets</td></tr>
+<tr><td>REQ-14</td><td>Revoked RACF ID unlocked and reconciled so the sysprog can work again</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>INC0050002</td></tr>
+<tr><td>RESP-1</td><td>Accounts added, removed and changed on request (onboard, delete, immediate change)</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>RITM0050003/05/07</td></tr>
+<tr><td>REQ-7</td><td>Discovered accounts were all onboarded or removed (pending queue empty)</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>oracle_bkp onboarded, test_admin removed</td></tr>
+<tr><td>REQ-10</td><td>Certification revoked dormant, excess and SoD-conflicting access</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>gthompson, dbrown, mlewis</td></tr>
+<tr><td>REQ-10</td><td>Ticket-justified exception kept; role-based access approved</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>sgrant RITM0050006 kept</td></tr>
+<tr><td>RESP-4</td><td>All 7 seeded risk scenarios were detected by analytics rules</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>R1 R2 R3 R4 R5 R6 R7</td></tr>
+<tr><td>RESP-4</td><td>Late-night retrieval by the soon-to-leave admin was flagged</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>rhenry 23:40</td></tr>
+<tr><td>RESP-7</td><td>Audit trail is intact and detects both edited and deleted entries</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>196 entries</td></tr>
+<tr><td>RESP-7</td><td>All 11 IAM controls pass</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>0 failing</td></tr>
+<tr><td>REQ-2</td><td>No plaintext secrets anywhere on disk (vault, recordings, reports, configs)</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td></td></tr>
+<tr><td>RESP-2</td><td>Every privileged account across the estate is vaulted and CPM-managed</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>C01-C04</td></tr>
+<tr><td>REQ-13</td><td>Executive summary written for management in plain language</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>Reports\executive-summary.txt</td></tr>
+<tr><td>REQ-7</td><td>Vault data export produced (accounts, safe members, CPM activity) with no secrets</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>ExportVaultData-style CSVs</td></tr>
+<tr><td>REQ-9</td><td>Credentials managed on Active Directory, Windows, Unix, Mainframe and Database</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>Active Directory, Windows, Unix, Mainframe, Database</td></tr>
+<tr><td>REQ-1</td><td>Full credential lifecycle shown: onboard, rotate, retrieve, reconcile, unlock, delete</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>Audit events</td></tr>
+<tr><td>REQ-8</td><td>Lab is written entirely in PowerShell (functions, crypto, CSV/JSON, reporting)</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>62 functions, PowerShell 5.1.26100.9818</td></tr>
+<tr><td>REQ-12</td><td>Every privileged action is tied to a ServiceNow ticket or approved request</td><td style="color:#0a7a3e;font-weight:600">PASS</td><td>7 requests checked</td></tr>
+</table>
+<h2>Not covered (honest gaps)</h2><ul><li>Hands-on work with the real CyberArk / Idira product (this lab models its concepts)</li><li>CyberArk Trustee / Defender certifications (Trustee retired Nov 10, 2026 - Idira PAM training instead)</li><li>The SailPoint product itself (the lab models its certification and SoD concepts)</li><li>University technology degree</li></ul>
+</main><footer>All systems, users and credentials are simulated. Modelled on CyberArk PAS concepts; not affiliated with CyberArk or Palo Alto Networks.</footer></body></html>

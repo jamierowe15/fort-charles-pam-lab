@@ -1,0 +1,14 @@
+﻿PSM SESSION RECORDING  PSM0002
+User        : dbrown (Damion Brown)
+Target      : root on UNXPRD01.fortcharles.local  [Unix via SSH (password)]
+Connector   : PSM-SSH
+Request     : REQ0007
+Credential  : injected by PSM - never displayed to the user
+Started     : 2026-11-26 11:36:00
+----------------------------------------------------------------------
+[11:37:00] sudo cat /etc/shadow                          >> ALERT High
+[11:38:00] history -c                                    >> ALERT High
+[11:39:00] rm -rf /                                      >> BLOCK Critical
+*** SESSION TERMINATED BY PSM COMMAND POLICY ***
+----------------------------------------------------------------------
+Ended       : 2026-11-26 11:40:00   Alerts: 2   Blocked: True   Risk score: 100

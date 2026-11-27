@@ -1,0 +1,15 @@
+﻿FORT CHARLES PAM LAB - EXECUTIVE SUMMARY
+Period: 2026-11-26 to 2026-11-27   Prepared by: Jamie Rowe, PAM Operations
+
+Vault coverage : 11 privileged accounts vaulted across 4 platform families; 0 unmanaged.
+Rotation       : 14 successful CPM changes/reconciles; 0 accounts overdue.
+Access         : 7 access requests; 15 unauthorised attempts blocked.
+Sessions       : 4 recorded PSM sessions; 1 terminated by command policy.
+Governance     : 28 entitlements certified; 4 revoked (dormant, excess, SoD).
+Requests       : 6 tickets worked in priority order; SLA met on all. 1 overnight P1 resolved in 42 minutes.
+Threats        : 12 analytics alerts raised across 7 rules; all reviewed.
+Controls       : 11 of 11 IAM controls passing.
+
+Key risks found and fixed: out-of-band sa change (reconciled), hardcoded app password (removed and rotated),
+dormant admin (disabled), manager with approve+use rights (SoD revoked), leaver credentials (rotated).
+Recommendation: make CPM change-window aware to avoid repeat of INC0050001.
