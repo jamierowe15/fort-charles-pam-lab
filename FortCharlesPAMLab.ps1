@@ -41,7 +41,7 @@ trap {
     Write-Host ('  ERROR at line {0}: {1}' -f $_.InvocationInfo.ScriptLineNumber, $_.Exception.Message) -ForegroundColor Red
     if ($_.InvocationInfo.Line) { Write-Host ('  >> ' + $_.InvocationInfo.Line.Trim()) -ForegroundColor Red }
     if ($_.ScriptStackTrace) { Write-Host $_.ScriptStackTrace -ForegroundColor DarkYellow }
-    Write-Host '  Screenshot this and send it to Claude.' -ForegroundColor Yellow
+    Write-Host '  Screenshot this for your records.' -ForegroundColor Yellow
     break
 }
 $ProgressPreference    = 'SilentlyContinue'
