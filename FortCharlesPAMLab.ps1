@@ -1665,7 +1665,7 @@ $md.Add('# Fort Charles PAM Lab - Requirements Checklist')
 $md.Add('')
 $md.Add("Run: $($RunStarted.ToString('yyyy-MM-dd HH:mm'))  |  PowerShell $($PSVersionTable.PSVersion)  |  Checks passed: $(@($script:Checks | Where-Object Result -eq 'PASS').Count) / $($script:Checks.Count)")
 $md.Add('')
-$md.Add('Posting: TD Information Security Analyst II - Privileged Access Management (R_1521713)')
+$md.Add('Role profile: Information Security Analyst - Privileged Access Management')
 $md.Add('')
 $md.Add('| ID | Posting requirement | Checks | Status |')
 $md.Add('|---|---|---|---|')
@@ -1736,7 +1736,7 @@ $html | Set-Content -Path $htmlPath -Encoding UTF8
 # =====================================================================================
 #  FINAL CHECKLIST
 # =====================================================================================
-Write-Section 'REQUIREMENTS CHECKLIST  (TD Information Security Analyst II - PAM, R_1521713)'
+Write-Section 'REQUIREMENTS CHECKLIST  (Information Security Analyst - PAM)'
 foreach ($r in $reqRows) {
     $col = 'Green'; if ($r.Status -ne 'COVERED') { $col = 'Red' }
     Write-Host ('  [{0}] {1,-7} {2}  ({3} checks)' -f $(if ($r.Status -eq 'COVERED') { 'X' } else { ' ' }), $r.Id, $r.Requirement, $r.Checks) -ForegroundColor $col
