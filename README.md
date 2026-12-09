@@ -108,7 +108,7 @@ flowchart LR
 <!-- HIDDEN FOR NOW
 ## ✅ Job requirements coverage
 
-Built against TD's *Information Security Analyst II – Privileged Access Management* posting (R_1521713). All 21 requirement lines are covered by at least one automated check. See the [full checklist](docs/CHECKLIST.md).
+Built against a real *Privileged Access Management analyst* job description. All 21 requirement lines are covered by at least one automated check. See the [full checklist](docs/CHECKLIST.md).
 
 -->
 ## 📂 Output

@@ -1,2 +1,15 @@
 # Lab output contains the vault master key and encrypted vault objects - never commit it
 FortCharles-Output/
+
+# Keep secrets and build output out of Git
+.env
+.env.*
+!.env.example
+*.pem
+*.pfx
+*.key
+__pycache__/
+.venv/
+node_modules/
+.DS_Store
+Thumbs.db
