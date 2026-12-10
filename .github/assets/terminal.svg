@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="434" viewBox="0 0 900 434" role="img" aria-label="fort-charles-pam-lab - lab run">
+<style>.l{opacity:0;animation:s .25s ease-out forwards}@keyframes s{to{opacity:1}}text{font-family:Consolas,"DejaVu Sans Mono",Menlo,monospace;font-size:14px}</style>
+<rect width="900" height="434" rx="10" fill="#0d1117"/>
+<rect width="900" height="34" rx="10" fill="#161b22"/><rect y="24" width="900" height="10" fill="#161b22"/>
+<circle cx="20" cy="17" r="6" fill="#ff5f56"/><circle cx="40" cy="17" r="6" fill="#ffbd2e"/><circle cx="60" cy="17" r="6" fill="#27c93f"/>
+<text x="450" y="22" text-anchor="middle" fill="#8b949e" font-size="13">fort-charles-pam-lab - lab run</text>
+<text class="l" x="20" y="62" style="animation-delay:0.40s"><tspan fill="#7ee787">$</tspan> <tspan fill="#e6edf3">.\FortCharlesPAMLab.ps1</tspan></text>
+<text class="l" x="20" y="84" style="animation-delay:0.75s"><tspan fill="#3fb950">✔</tspan> <tspan fill="#c9d1d9">RESP-1  Add, remove, change and manage credentials in CyberArk across a variety...</tspan></text>
+<text class="l" x="20" y="106" style="animation-delay:1.10s"><tspan fill="#3fb950">✔</tspan> <tspan fill="#c9d1d9">RESP-2  Enterprise-wide vaulting and management of credentials (CyberArk PAS su...</tspan></text>
+<text class="l" x="20" y="128" style="animation-delay:1.45s"><tspan fill="#3fb950">✔</tspan> <tspan fill="#c9d1d9">RESP-3  Manage requests from users, managers and teams in priority and in a tim...</tspan></text>
+<text class="l" x="20" y="150" style="animation-delay:1.80s"><tspan fill="#3fb950">✔</tspan> <tspan fill="#c9d1d9">RESP-4  Analytical research, analysis, compliance and risk management (IAM SME)</tspan></text>
+<text class="l" x="20" y="172" style="animation-delay:2.15s"><tspan fill="#3fb950">✔</tspan> <tspan fill="#c9d1d9">RESP-5  Ensure the bank&#x27;s IAM policies and guidelines are adhered to and implem...</tspan></text>
+<text class="l" x="20" y="194" style="animation-delay:2.50s"><tspan fill="#3fb950">✔</tspan> <tspan fill="#c9d1d9">RESP-6  Off-peak work and rotational on-call support</tspan></text>
+<text class="l" x="20" y="216" style="animation-delay:2.85s"><tspan fill="#3fb950">✔</tspan> <tspan fill="#c9d1d9">RESP-7  Ensure the ongoing quality and adherence of all IAM controls</tspan></text>
+<text class="l" x="20" y="238" style="animation-delay:3.20s"><tspan fill="#3fb950">✔</tspan> <tspan fill="#c9d1d9">REQ-1  CyberArk: Credential Management</tspan></text>
+<text class="l" x="20" y="260" style="animation-delay:3.55s"><tspan fill="#3fb950">✔</tspan> <tspan fill="#c9d1d9">REQ-2  CyberArk: Enterprise Password Vault (EPV)</tspan></text>
+<text class="l" x="20" y="282" style="animation-delay:3.90s"><tspan fill="#3fb950">✔</tspan> <tspan fill="#c9d1d9">REQ-3  CyberArk: Central Password Manager (CPM)</tspan></text>
+<text class="l" x="20" y="304" style="animation-delay:4.25s"><tspan fill="#3fb950">✔</tspan> <tspan fill="#c9d1d9">REQ-4  CyberArk: Password Vault Web Access (PVWA) workflows</tspan></text>
+<text class="l" x="20" y="326" style="animation-delay:4.60s"><tspan fill="#3fb950">✔</tspan> <tspan fill="#c9d1d9">REQ-5  CyberArk: Privileged Session Manager (PSM)</tspan></text>
+<text class="l" x="20" y="348" style="animation-delay:4.95s"><tspan fill="#3fb950">✔</tspan> <tspan fill="#c9d1d9">REQ-6  CyberArk: Application Identity Manager (AIM / Credential Provider)</tspan></text>
+<text class="l" x="20" y="370" style="animation-delay:5.30s"><tspan fill="#8b949e">... 64 more requirements covered</tspan></text>
+<text class="l" x="20" y="392" style="animation-delay:5.65s"><tspan fill="#3fb950" font-weight="700">RESULT  77 / 77 requirements covered</tspan></text>
+</svg>
