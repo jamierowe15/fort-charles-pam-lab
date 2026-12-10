@@ -1,3 +1,5 @@
+<a id="readme-top"></a>
+
 <div align="center">
 
 # 🏰 Fort Charles PAM Lab
@@ -136,3 +138,20 @@ This lab **models** CyberArk PAS concepts so they can be demonstrated and explai
 *Not affiliated with CyberArk or Palo Alto Networks.*
 
 </div>
+
+<!-- polish:roadmap -->
+## 🗺️ Roadmap
+
+- [ ] More attack-path scenarios and detections
+- [ ] One-click evidence export for audits
+- [ ] Alert forwarding to a SIEM
+
+## 📄 License
+
+[MIT](LICENSE) © 2026 Jamie Rowe
+
+<!-- polish:footer:start -->
+---
+
+<p align="center">Built by <a href="https://github.com/jamierowe15">Jamie Rowe</a> · <a href="https://github.com/jamierowe15?tab=repositories">More projects</a> · <a href="#readme-top">Back to top ↑</a></p>
+<!-- polish:footer:end -->
