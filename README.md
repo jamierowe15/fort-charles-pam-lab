@@ -23,6 +23,11 @@ One script builds a simulated enterprise vault and runs **two working days of PA
 
 > **Safe to run.** Everything is simulated. The script changes nothing on your computer. The only real system call is a **read-only** listing of local Windows accounts (the discovery demo), and no real passwords are ever read.
 
+<!-- polish:demo:start -->
+<p align="center"><img src=".github/assets/terminal.svg" alt="Lab run: every check passing" width="85%"></p>
+<p align="center"><sub>Real results from <a href="docs/CHECKLIST.md"><code>docs/CHECKLIST.md</code></a></sub></p>
+<!-- polish:demo:end -->
+
 ## 📑 Contents
 - [Quick start](#-quick-start)
 - [How it works](#-how-it-works)
